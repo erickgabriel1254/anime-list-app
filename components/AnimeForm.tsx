@@ -8,6 +8,7 @@ import {
   TextInput,
 } from "react-native";
 
+import { Picker } from "@react-native-picker/picker";
 import { Anime } from "../types/anime";
 import { CustomButton } from "./CustomButton";
 
@@ -27,7 +28,7 @@ export function AnimeForm({
   const [episodes, setEpisodes] = useState(
     initialValues?.episodes?.toString() ?? ""
   );
-  const [status, setStatus] = useState(initialValues?.status ?? "");
+  const [status, setStatus] = useState(initialValues?.status ?? "En emisión");
   const [description, setDescription] = useState(
     initialValues?.description ?? ""
   );
@@ -93,12 +94,15 @@ export function AnimeForm({
         />
 
         <Text style={styles.label}>Estado</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Viendo, finalizado, pendiente"
-          value={status}
-          onChangeText={setStatus}
-        />
+
+        <Picker
+          selectedValue={status}
+          onValueChange={(itemValue) => setStatus(itemValue)}
+          style={styles.picker}
+        >
+          <Picker.Item label="En emisión" value="En emisión" />
+          <Picker.Item label="Finalizado" value="Finalizado" />
+        </Picker>
 
         <Text style={styles.label}>Descripción</Text>
         <TextInput
@@ -144,5 +148,11 @@ const styles = StyleSheet.create({
   textArea: {
     minHeight: 90,
     textAlignVertical: "top",
+  },
+  picker: {
+    backgroundColor: "#ffffff",
+    borderWidth: 1,
+    borderColor: "#cbd5e1",
+    borderRadius: 10,
   },
 });

@@ -1,14 +1,14 @@
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback } from "react";
-import { Alert, FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 
-import { AnimeCard } from "../../components/AnimeCard";
+import { AnimeListItem } from "../../components/AnimeListItem";
 import { useAnimes } from "../../hooks/useAnimes";
 
 export default function AnimeListScreen() {
   const router = useRouter();
 
-  const { animes, deleteAnime, loadAnimes } = useAnimes();
+  const { animes, loadAnimes } = useAnimes();
 
   useFocusEffect(
     useCallback(() => {
@@ -16,34 +16,15 @@ export default function AnimeListScreen() {
     }, [])
   );
 
-  function handleEditAnime(id?: number) {
+  function handleOpenAnimeDetail(id?: number) {
     if (!id) {
       return;
     }
 
-    router.push(`/edit/${id}`);
-  }
-
-  function handleDeleteAnime(id?: number) {
-    if (!id) {
-      return;
-    }
-
-    Alert.alert(
-      "Eliminar anime",
-      "El anime dejará de mostrarse en la lista, pero seguirá guardado en SQLite.",
-      [
-        {
-          text: "Cancelar",
-          style: "cancel",
-        },
-        {
-          text: "Eliminar",
-          style: "destructive",
-          onPress: () => deleteAnime(id),
-        },
-      ]
-    );
+    router.push({
+      pathname: "/detail/[id]",
+      params: { id: String(id) },
+    });
   }
 
   return (
@@ -51,18 +32,15 @@ export default function AnimeListScreen() {
       <Text style={styles.screenTitle}>Lista de animes</Text>
 
       {animes.length === 0 ? (
-        <Text style={styles.emptyText}>
-          Todavía no hay animes registrados.
-        </Text>
+        <Text style={styles.emptyText}>Todavía no hay animes registrados.</Text>
       ) : (
         <FlatList
           data={animes}
           keyExtractor={(item) => String(item.id)}
           renderItem={({ item }) => (
-            <AnimeCard
+            <AnimeListItem
               anime={item}
-              onEdit={() => handleEditAnime(item.id)}
-              onDelete={() => handleDeleteAnime(item.id)}
+              onPress={() => handleOpenAnimeDetail(item.id)}
             />
           )}
           contentContainerStyle={styles.listContent}
