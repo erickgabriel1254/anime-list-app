@@ -43,7 +43,7 @@ export default function AnimeDetailScreen() {
 
     Alert.alert(
       "Eliminar anime",
-      "El anime dejará de mostrarse en la lista, pero seguirá guardado en SQLite.",
+      "¿Estás seguro de que quieres eliminar este anime?",
       [
         {
           text: "Cancelar",
