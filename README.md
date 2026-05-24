@@ -1,50 +1,73 @@
-# Welcome to your Expo app 👋
+# Anime List App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil multiplataforma desarrollada con React Native y Expo para la gestión de una lista de animes. La aplicación permite registrar, visualizar, editar y eliminar animes utilizando almacenamiento local mediante SQLite. Además, incorpora una sección de reseñas y puntuaciones asociadas a cada anime.
 
-## Get started
+## Características
 
-1. Install dependencies
+- Registro de nuevos animes
+- Listado de animes almacenados
+- Visualización de detalle de cada anime
+- Edición de información
+- Eliminación lógica (soft delete)
+- Gestión de reseñas y puntuaciones
+- Soporte para imágenes mediante URL
+- Navegación con Tabs y Stack
+- Almacenamiento local con SQLite
 
-   ```bash
-   npm install
-   ```
+## Tecnologías utilizadas
 
-2. Start the app
+- React Native
+- Expo
+- Expo Router
+- SQLite
+- TypeScript
+- GitHub
 
-   ```bash
-   npx expo start
-   ```
 
-In the output, you'll find options to open the app in a
+## Instalación
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Clonar el repositorio:
 
 ```bash
-npm run reset-project
+git clone https://github.com/erickgabriel1254/anime-list-app.git
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Ingresar al proyecto:
 
-## Learn more
+```bash
+cd anime-list-app
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Instalar dependencias:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm install
+```
 
-## Join the community
+Iniciar el proyecto:
 
-Join our community of developers creating universal apps.
+```bash
+npx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Funcionalidades implementadas
+
+### Gestión de animes
+La aplicación permite crear, visualizar, editar y eliminar animes almacenados localmente mediante SQLite.
+
+### Reseñas y puntuaciones
+Cada anime cuenta con una sección de reseñas donde es posible registrar opiniones y puntuaciones relacionadas con el anime seleccionado.
+
+### Navegación
+Se implementó navegación utilizando Expo Router mediante Tabs y Stack para organizar las pantallas principales y secundarias.
+
+### Componentes reutilizables
+Se desarrollaron componentes reutilizables para mejorar la organización y reutilización del código.
+
+### Hook personalizado
+Se implementó el hook `useAnimes` para centralizar la lógica relacionada con la gestión de animes.
+
+## Integrantes
+
+- Erick Gabriel
+- Ismael Davila
